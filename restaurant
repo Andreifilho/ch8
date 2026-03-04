@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+enum OrderStatus
+{
+    Placed,
+    Cooking,
+    Ready,
+    Delivered
+};
+
+int main()
+{
+    string input;
+    OrderStatus status;
+
+    cout << "Enter order status: ";
+    cin >> input;
+
+    if(input == "Placed")
+        status = Placed;
+    else if(input == "Cooking")
+        status = Cooking;
+    else if(input == "Ready")
+        status = Ready;
+    else
+        status = Delivered;
+
+    switch(status)
+    {
+        case Placed:
+            cout << "Your order has been placed.";
+            break;
+
+        case Cooking:
+            cout << "Your food is being cooked.";
+            break;
+
+        case Ready:
+            cout << "Your food is ready. Please collect it!";
+            break;
+
+        case Delivered:
+            cout << "Your order has been delivered.";
+            break;
+    }
+
+    return 0;
+}
