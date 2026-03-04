@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+enum TransactionType
+{
+    Deposit,
+    Withdraw,
+    CheckBalance,
+    Exit
+};
+
+int main()
+{
+    string input;
+    TransactionType type;
+
+    cout << "Enter transaction type: ";
+    cin >> input;
+
+    if(input == "Deposit")
+        type = Deposit;
+    else if(input == "Withdraw")
+        type = Withdraw;
+    else if(input == "CheckBalance")
+        type = CheckBalance;
+    else
+        type = Exit;
+
+    switch(type)
+    {
+        case Deposit:
+            cout << "Depositing money...";
+            break;
+
+        case Withdraw:
+            cout << "Withdrawing money...";
+            break;
+
+        case CheckBalance:
+            cout << "Displaying current balance...";
+            break;
+
+        case Exit:
+            cout << "Exiting ATM...";
+            break;
+    }
+
+    return 0;
+}
